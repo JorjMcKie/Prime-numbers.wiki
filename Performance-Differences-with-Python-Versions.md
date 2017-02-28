@@ -15,3 +15,12 @@ Interestingly, about the same profile came out, when using an Intel-based (i7-67
 * 40 seconds under Python 2.7 32bit
 * 24 seconds under Python 3.5 64bit
 * 21 seconds under Python 3.6 64bit
+
+## Conclusion
+Python 3.x 64bit is about twice as fast as Python 2.7, especially when using the Miller-Rabin-Test. 
+Some minor but noticable differences do exist between Python 3.5 and 3.6 - as was to be expected according to remarks accompanying the 3.6 release.
+
+I also did performance tests after porting the `primes.py` module to Cython (v 0.25.2) and then using the `primes.pyd` version. The above Miller-Rabin-Tests showed very significant speed improvements by a factor of more than 20 (both, for Python 2 and 3). This means that prime numbers up to about **5 million** can be calculated and stored in an array in **just 1 second** using Python 3!
+
+Improvement factors for other methods of the module range from 1.8 to 6.
+
