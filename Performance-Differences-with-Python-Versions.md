@@ -6,15 +6,11 @@ Test machine was Windows 10 64bit, AMD 4 GHz, 8 GB memory.
 
 Interestingly, about the same profile came out, when using an Intel-based (i7-6700) Win 10 laptop with only 2.6 GHz, but 16 GB memory and a Win system SSD. The (Intel) laptop even showed a slightly better performance, which probably goes back to the Python versions being installed on the SSD system disk.
 
-## Using Eratosthenes' Sieve
-* 71 seconds under Python 2.7 32bit
-* 45 seconds under Python 3.5 64bit
-* 29 seconds under Python 3.6 64bit
-
-## Using Deterministic Miller-Rabin-Test
-* 40 seconds under Python 2.7 32bit
-* 24 seconds under Python 3.5 64bit
-* 21 seconds under Python 3.6 64bit
+Py Version | Eratosthenes | Miller-Rabin
+--------|--------------|--------------
+2.7 x86 | 71 sec | 40 sec |
+3.5 x64 | 45 sec | 24 sec |
+3.6 x64 | 29 sec | 21 sec |
 
 ## Conclusion
 Python 3.x 64bit is about twice as fast as Python 2.7, especially when using the Miller-Rabin-Test. 
@@ -24,3 +20,4 @@ I also did performance tests after porting the `primes.py` module to Cython (v 0
 
 Improvement factors for other methods of the module range from 1.8 to 6.
 
+The Cython source is provided in `primes.pyx`, the generated C sources are `primes.c27`and `primes.c3x`.
